@@ -33,12 +33,24 @@ class AdminController extends Controller
         $topProducts = Product::with('category')->withCount([
             'orderItems as total_sold' => function ($query) {
                 $query->select(DB::raw('COALESCE(SUM(quantity), 0)'));
-            }
+            },
+            'orderItems as total_revenue' => function ($query) {
+                $query->select(DB::raw('COALESCE(SUM(quantity * price), 0)'));
+            },
         ])
             ->orderByDesc('total_sold')
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentOrders', 'topProducts'));
+        $lowStockProducts = Product::with('category')
+            ->where(function ($query) {
+                $query->whereColumn('stock', '<=', 'low_stock_threshold')
+                    ->orWhere('stock', 0);
+            })
+            ->orderBy('stock')
+            ->take(6)
+            ->get();
+
+        return view('admin.dashboard', compact('stats', 'recentOrders', 'topProducts', 'lowStockProducts'));
     }
 }

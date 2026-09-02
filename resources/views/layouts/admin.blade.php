@@ -63,8 +63,12 @@
         <main class="admin-main">
             <header class="admin-header">
                 <h1 class="admin-page-title">@yield('title')</h1>
-                <div class="admin-user-info">
-                    <span>{{ auth()->user()->name }} (Admin)</span>
+                <div class="admin-user-chip">
+                    <span class="admin-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                    <div>
+                        <strong>{{ auth()->user()->name }}</strong>
+                        <span>Administrador</span>
+                    </div>
                 </div>
             </header>
 
@@ -93,14 +97,14 @@
 
 <style>
     .admin-sidebar {
-        background-color: #0f172a;
+        background: linear-gradient(180deg, #0b1f45, #0f2a5c);
         display: flex;
         flex-direction: column;
     }
 
     .admin-logo {
         padding: 2rem;
-        border-bottom: 1px solid #1e293b;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .admin-nav {
@@ -114,24 +118,39 @@
         gap: 0.75rem;
         padding: 0.875rem 1rem;
         color: #94a3b8;
-        border-radius: 0.5rem;
+        border-radius: 0.625rem;
         margin-bottom: 0.5rem;
         font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        text-align: left;
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        cursor: pointer;
     }
 
-    .admin-nav-link:hover,
-    .admin-nav-link.active {
-        background-color: #1e293b;
+    .admin-nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.08);
         color: white;
+    }
+
+    .admin-nav-link.active {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: white;
+        box-shadow: inset 3px 0 0 var(--accent);
     }
 
     .nav-icon {
         font-size: 1.25rem;
+        flex-shrink: 0;
     }
 
     .admin-sidebar-footer {
         padding: 1.5rem;
-        border-top: 1px solid #1e293b;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
     }
 
     .admin-header {
@@ -139,6 +158,8 @@
         justify-content: space-between;
         align-items: center;
         margin-bottom: 2.5rem;
+        gap: 1rem;
+        flex-wrap: wrap;
     }
 
     .admin-page-title {
@@ -146,8 +167,42 @@
         margin-bottom: 0;
     }
 
-    .admin-user-info {
-        font-weight: 600;
+    .admin-user-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 9999px;
+        padding: 0.375rem 1rem 0.375rem 0.375rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .admin-avatar {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9375rem;
+    }
+
+    .admin-user-chip div {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .admin-user-chip strong {
+        font-size: 0.875rem;
+    }
+
+    .admin-user-chip span {
+        font-size: 0.75rem;
         color: var(--text-muted);
     }
 </style>

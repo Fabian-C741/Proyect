@@ -6,9 +6,12 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Bienvenido a TiendaOnline</h1>
-            <p class="hero-subtitle">Descubre los mejores productos con envío a todo el país</p>
-            <a href="{{ route('shop.index') }}" class="btn btn-primary btn-lg">Ver Productos</a>
+            <h1 class="hero-title">Bienvenido a <span class="hero-highlight">TiendaOnline</span></h1>
+            <p class="hero-subtitle">Descubre los mejores productos con envío a todo el país y precios que no podrás creer</p>
+            <div class="hero-cta">
+                <a href="{{ route('shop.index') }}" class="btn btn-primary btn-lg">Explorar Productos</a>
+                <a href="{{ route('shop.index') }}?sort=price_low" class="btn btn-outline btn-lg">Ofertas</a>
+            </div>
         </div>
         <div class="hero-decoration"></div>
     </section>
